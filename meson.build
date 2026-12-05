@@ -1,5 +1,5 @@
 project('kiln-center', 'c',
-  version: '0.1.0',
+  version: '0.2.0',
   license: 'MIT',
   meson_version: '>= 0.62',
   default_options: ['c_std=c17', 'warning_level=3', 'buildtype=debugoptimized'])
@@ -13,6 +13,7 @@ add_project_arguments(cc.get_supported_arguments([
   '-DGLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_68',
   '-D_DEFAULT_SOURCE',  # lstat, statvfs with -std=c17
 ]), language: 'c')
+add_project_arguments('-DKC_VERSION="@0@"'.format(meson.project_version()), language: 'c')
 
 glib = dependency('glib-2.0', version: '>= 2.68')
 gio = dependency('gio-2.0')
@@ -26,6 +27,7 @@ core = static_library('kc-core',
   'src/system/autostart.c',
   'src/backends/kiln.c',
   'src/backends/pacman.c',
+  'src/backends/updates.c',
   dependencies: [glib, gio],
   include_directories: include_directories('src'))
 core_dep = declare_dependency(link_with: core,
@@ -43,6 +45,7 @@ executable('kiln-center',
   'src/pages/lightness.c',
   'src/pages/maintenance.c',
   'src/pages/appearance.c',
+  'src/pages/about.c',
   res,
   dependencies: [core_dep, gtk],
   install: true)

@@ -9,6 +9,19 @@ The Kiln Linux control center: a small native GTK 3 app in C.
 | Lightness | Measured memory per program (PSS from `/proc/PID/smaps_rollup`), zram savings, and switches for the programs that start with the desktop |
 | Maintenance | Checks for updates (`checkupdates`) and opens `sudo pacman -Syu` in a terminal; cleans the package cache (`paccache`, keeps the newest version) and removes orphans, each previewed first |
 | Appearance | Opens XFCE's own settings dialogs; switches the xfwm4 compositor |
+| About | Version, system details, and Kiln updates (`kiln-update --check`, installed with `pkexec kiln-update --apply`) |
+
+At startup it runs one `kiln-update --check` in the background; if Kiln has
+updates, a toast in the bottom corner says so and opens About.
+
+## Updates
+
+kiln-center updates itself like every Kiln package: `kiln-update`
+(package kiln-updates) runs daily as root and installs newer releases of the
+repository in the PKGBUILD's `url`. To release, bump `pkgver` in `PKGBUILD`
+and `version` in `meson.build`, then push a tag `v<pkgver>`. The workflow in
+`.github/workflows/release.yml` builds in a clean Arch container and attaches
+the package to the GitHub release.
 
 Branding comes from `/etc/os-release` (`NAME`, `PRETTY_NAME`, `VERSION`, `LOGO`).
 

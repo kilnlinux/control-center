@@ -1,5 +1,6 @@
 #include "backends/kiln.h"
 #include "backends/pacman.h"
+#include "backends/updates.h"
 #include "system/autostart.h"
 #include "system/procmem.h"
 #include "system/sysinfo.h"
@@ -238,6 +239,26 @@ static void test_autostart(void)
     g_assert_false(kc_comm_matches("x", ""));
 }
 
+static void test_updates(void)
+{
+    KcUpdates *u = kc_updates_parse(
+        "kiln-center 0.2.0-1 available (installed 0.1.0-1): https://github.com/kilnlinux/control-center/releases/latest\n"
+        "Kiln Linux release available: v0.2.0\n"
+        "https://github.com/kilnlinux/Kiln-Linux/releases/latest\n"
+        "Kiln Linux source changes available: https://github.com/kilnlinux/Kiln-Linux/commits/main\n"
+        "Distro release checks do not reinstall or replace the running system.\n");
+    g_assert_cmpuint(u->packages->len, ==, 1);
+    g_assert_cmpstr(u->packages->pdata[0], ==, "kiln-center 0.2.0-1");
+    g_assert_cmpstr(u->release, ==, "v0.2.0");
+    g_assert_true(kc_updates_any(u));
+    kc_updates_free(u);
+
+    u = kc_updates_parse("Kiln packages: up to date\nKiln Linux source changes available: x\n");
+    g_assert_false(kc_updates_any(u));
+    kc_updates_free(u);
+    kc_updates_free(NULL);
+}
+
 int main(int argc, char **argv)
 {
     g_test_init(&argc, &argv, NULL);
@@ -252,5 +273,6 @@ int main(int argc, char **argv)
     g_test_add_func("/kiln/profiles", test_kiln_profiles);
     g_test_add_func("/pacman/parse", test_pacman);
     g_test_add_func("/autostart", test_autostart);
+    g_test_add_func("/updates", test_updates);
     return g_test_run();
 }

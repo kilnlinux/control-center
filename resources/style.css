@@ -30,8 +30,27 @@
 }
 
 .kc-distro {
-    font-size: 1.3em;
+    font-size: 1.5em;
     font-weight: bold;
+}
+
+.kc-tile {
+    padding: 14px 16px 16px;
+}
+
+.kc-tile-label {
+    opacity: 0.75;
+}
+
+.kc-tile-value {
+    font-size: 1.7em;
+    font-weight: 600;
+}
+
+/* Meter fill: the theme's accent, its warning colour when nearly full. */
+levelbar block.kc-high {
+    background-color: @warning_color;
+    border-color: @warning_color;
 }
 
 .kc-card {
@@ -65,6 +84,11 @@
 
 .kc-list-row + .kc-list-row {
     border-top: 1px solid alpha(currentColor, 0.08);
+}
+
+.kc-toast {
+    margin: 16px;
+    padding: 6px 6px 6px 14px;
 }
 
 levelbar trough {
