@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Control Center
+GenericName=System Settings
+Comment=Software, memory use, maintenance and appearance in one place
+Exec=kiln-center
+Icon=preferences-system
+Categories=GTK;Settings;
+Keywords=kiln;software;profiles;memory;update;cache;settings;
+StartupNotify=true

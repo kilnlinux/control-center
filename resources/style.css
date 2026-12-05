@@ -1,0 +1,72 @@
+/* Only spacing, sizes and type. Colours come from the GTK theme, so light,
+ * dark and Kiln's Graphite theme all work. */
+
+.kc-sidebar {
+    min-width: 190px;
+    padding: 6px;
+}
+
+.kc-sidebar row {
+    padding: 8px 10px;
+    border-radius: 6px;
+}
+
+.kc-page {
+    padding: 24px 32px 32px;
+}
+
+.kc-title {
+    font-size: 1.6em;
+    font-weight: bold;
+}
+
+.kc-subtitle {
+    opacity: 0.75;
+    margin-bottom: 4px;
+}
+
+.kc-hero {
+    padding: 4px 0 8px;
+}
+
+.kc-distro {
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+.kc-card {
+    padding: 16px 18px;
+    border-radius: 8px;
+    border: 1px solid alpha(currentColor, 0.12);
+    background-color: alpha(currentColor, 0.03);
+}
+
+.kc-card-title {
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.kc-key {
+    opacity: 0.75;
+}
+
+.kc-strong {
+    font-weight: bold;
+}
+
+.kc-hint {
+    font-size: 0.9em;
+    opacity: 0.65;
+}
+
+.kc-list-row {
+    padding: 8px 0;
+}
+
+.kc-list-row + .kc-list-row {
+    border-top: 1px solid alpha(currentColor, 0.08);
+}
+
+levelbar trough {
+    min-height: 6px;
+}
